@@ -328,84 +328,118 @@ function App() {
         Skip to content
       </a>
 
-      <header
-        className={`fixed left-1/2 top-3 z-50 w-[calc(100%-2rem)] max-w-[1240px] -translate-x-1/2 rounded-2xl border bg-white/85 backdrop-blur-xl transition-all duration-300 ${
-    scrolled
-      ? "border-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.10)]"
-      : "border-neutral-200/70 shadow-sm"
-  }`}
-      >
-        <div className="mx-auto flex h-18 max-w-[1240] items-center justify-between px-6 lg:px-10">
-          <a className="group flex items-center gap-3" href="#">
-            <span className="relative">
-              <img
-                alt="Maneesh Jaiswal"
-                className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white transition group-hover:ring-blue-600"
-                src={portrait}
-              />
-              <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600" />
-            </span>
-            <span className="leading-tight">
-              <span className="font-display block text-base font-semibold tracking-tight">
-                Maneesh Jaiswal
-              </span>
-              <span className="block text-xs text-neutral-500">Lead Product Designer</span>
-            </span>
-          </a>
-          <nav className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white/70 p-1 text-sm font-medium lg:flex">
-            {navLinks.map((link) => (
-              <a
-                className={`rounded-full px-4 py-2 transition ${active === link.href ? "bg-neutral-950 text-white" : "text-neutral-500 hover:text-neutral-950"}`}
-                href={link.href}
-                key={link.href}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
+     
+{/* Navigation wrapper keeps the original layout space */}
+<div className="relative z-50 h-[72px]">
+
+  <header
+    className={`transition-all duration-300 ease-in-out ${
+      scrolled
+        ? "fixed left-1/2 top-3 w-[calc(100%-2rem)] max-w-[1920px] -translate-x-1/2 rounded-2xl border border-neutral-200 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl"
+        : "absolute inset-x-0 top-0 w-full border-b border-transparent bg-white/80 backdrop-blur-xl"
+    }`}
+  >
+    <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-6 lg:px-10">
+
+      {/* Profile */}
+      <a className="group flex items-center gap-3" href="#">
+        <span className="relative">
+          <img
+            alt="Maneesh Jaiswal"
+            className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white transition group-hover:ring-blue-600"
+            src={portrait}
+          />
+          <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600" />
+        </span>
+
+        <span className="leading-tight">
+          <span className="font-display block text-base font-semibold tracking-tight">
+            Maneesh Jaiswal
+          </span>
+          <span className="block text-xs text-neutral-500">
+            Lead Product Designer
+          </span>
+        </span>
+      </a>
+
+      {/* Desktop Navigation */}
+      <nav className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white/70 p-1 text-sm font-medium lg:flex">
+        {navLinks.map((link) => (
           <a
-            className="group hidden items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 lg:inline-flex"
-            href="#contact"
+            className={`rounded-full px-4 py-2 transition ${
+              active === link.href
+                ? "bg-neutral-950 text-white"
+                : "text-neutral-500 hover:text-neutral-950"
+            }`}
+            href={link.href}
+            key={link.href}
           >
-            Let's talk
-            <Arrow className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            {link.label}
           </a>
-          <button
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 lg:hidden"
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 24 24" width="20">
-              <path
-                d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"}
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeWidth="1.7"
-              />
-            </svg>
-          </button>
-        </div>
-        {menuOpen && (
-          <nav className="flex flex-col gap-4 border-t border-neutral-200 px-6 py-6 lg:hidden">
-            {[...navLinks, { href: "#contact", label: "Contact" }].map((link) => (
-              <a
-                className="text-base font-medium"
-                href={link.href}
-                key={link.href}
-                onClick={() => setMenuOpen(false)}
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
-        )}
-        <div
+        ))}
+      </nav>
+
+      {/* Contact */}
+      <a
+        className="group hidden items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 lg:inline-flex"
+        href="#contact"
+      >
+        Let's talk
+        <Arrow className="transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      </a>
+
+      {/* Mobile Menu */}
+      <button
+        aria-expanded={menuOpen}
+        aria-label="Toggle navigation"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 lg:hidden"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <svg
           aria-hidden="true"
-          className="absolute bottom-0 left-0 h-0.5 origin-left bg-blue-600"
-          style={{ width: "100%", transform: `scaleX(${progress})` }}
-        />
-      </header>
+          fill="none"
+          height="20"
+          viewBox="0 0 24 24"
+          width="20"
+        >
+          <path
+            d={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 8h16M4 16h16"}
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeWidth="1.7"
+          />
+        </svg>
+      </button>
+    </div>
+
+    {/* Mobile Dropdown */}
+    {menuOpen && (
+      <nav className="flex flex-col gap-4 border-t border-neutral-200 px-6 py-6 lg:hidden">
+        {[...navLinks, { href: "#contact", label: "Contact" }].map((link) => (
+          <a
+            className="text-base font-medium"
+            href={link.href}
+            key={link.href}
+            onClick={() => setMenuOpen(false)}
+          >
+            {link.label}
+          </a>
+        ))}
+      </nav>
+    )}
+
+    {/* Scroll Progress */}
+    <div
+      aria-hidden="true"
+      className="absolute bottom-0 left-0 h-0.5 origin-left rounded-full bg-blue-600"
+      style={{
+        width: "100%",
+        transform: `scaleX(${progress})`,
+      }}
+    />
+  </header>
+</div>
+
 
       <main>
         {/* Hero */}
