@@ -329,7 +329,11 @@ function App() {
       </a>
 
       <header
-        className={`sticky top-0 z-40 border-b bg-white/80 backdrop-blur-xl transition-colors ${scrolled ? "border-neutral-200" : "border-transparent"}`}
+        className={`fixed left-1/2 top-3 z-50 w-[calc(100%-2rem)] max-w-[1240px] -translate-x-1/2 rounded-2xl border bg-white/85 backdrop-blur-xl transition-all duration-300 ${
+    scrolled
+      ? "border-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.10)]"
+      : "border-neutral-200/70 shadow-sm"
+  }`}
       >
         <div className="mx-auto flex h-18 max-w-[1240] items-center justify-between px-6 lg:px-10">
           <a className="group flex items-center gap-3" href="#">
