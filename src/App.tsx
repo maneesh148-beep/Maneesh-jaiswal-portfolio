@@ -320,15 +320,16 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-white text-neutral-950">
-      <a
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white"
-        href="#work"
-      >
-        Skip to content
-      </a>
+  <div className="min-h-screen overflow-x-clip bg-white text-neutral-950">
 
-     
+    {/* Skip to content */}
+    <a
+      className="sr-only focus:not-sr-only"
+      href="#work"
+    >
+      Skip to content
+    </a>
+    
 {/* Navigation wrapper keeps the original layout space */}
 
 <header className="sticky top-0 z-50 w-full bg-white/90 backdrop-blur-xl">
