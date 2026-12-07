@@ -447,7 +447,7 @@ function App() {
               <p className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-400" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
                 </span>
                 Hey, I'm Maneesh · Leading design at Target Corp.
               </p>
