@@ -331,7 +331,7 @@ function App() {
       <header
         className={`sticky top-0 z-40 border-b bg-white/80 backdrop-blur-xl transition-colors ${scrolled ? "border-neutral-200" : "border-transparent"}`}
       >
-        <div className="mx-auto flex h-18 max-w-[1240px] items-center justify-between px-6 lg:px-10">
+        <div className="mx-auto flex h-18 max-w-[960px] items-center justify-between px-6 lg:px-10">
           <a className="group flex items-center gap-3" href="#">
             <span className="relative">
               <img
