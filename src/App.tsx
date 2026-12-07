@@ -333,11 +333,12 @@ function App() {
 <div className="relative z-50 h-[72px]">
 
   <header
-    className={`transition-all duration-300 ease-in-out ${
-      scrolled
-        ? "fixed left-1/2 top-3 w-[calc(100%-2rem)] max-w-[1920px] -translate-x-1/2 rounded-2xl border border-neutral-200 bg-white/90 shadow-[0_8px_30px_rgba(0,0,0,0.10)] backdrop-blur-xl"
-        : "absolute inset-x-0 top-0 w-full border-b border-transparent bg-white/80 backdrop-blur-xl"
-    }`}
+className={`${
+  scrolled
+    ? "fixed left-1/2 top-3 w-[calc(100%-2rem)] max-w-[1240px] -translate-x-1/2 rounded-2xl border border-neutral-200 bg-white/95 shadow-[0_8px_30px_rgba(0,0,0,0.08)] backdrop-blur-xl"
+    : "absolute inset-x-0 top-0 w-full border-b border-transparent bg-white/80 backdrop-blur-xl"
+}`}
+
   >
     <div className="mx-auto flex h-[72px] max-w-[1240px] items-center justify-between px-6 lg:px-10">
 
