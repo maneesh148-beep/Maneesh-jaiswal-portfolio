@@ -408,7 +408,7 @@ function App() {
         <section className="relative overflow-hidden">
           <div className="hero-grid pointer-events-none absolute inset-0" />
           <div className="pointer-events-none absolute -right-32 top-10 h-[34rem] w-[34rem] rounded-full bg-blue-100/70 blur-3xl" />
-          <div className="relative mx-auto grid max-w-[1240px] items-center gap-16 px-6 pb-20 pt-14 lg:grid-cols-[1.25fr_.75fr] lg:px-10 lg:pb-28 lg:pt-20">
+          <div className="relative mx-auto grid max-w-[1100px] items-center gap-16 px-6 pb-20 pt-14 lg:grid-cols-[1.25fr_.75fr] lg:px-10 lg:pb-28 lg:pt-20">
             <div className="intro">
               <p className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm">
                 <span className="relative flex h-2 w-2">
@@ -511,7 +511,7 @@ function App() {
         {/* Work */}
         <section
           id="work"
-          className="mx-auto max-w-[1240px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
+          className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
           <Eyebrow num="01">Recent Project Case Studies</Eyebrow>
           <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -598,7 +598,7 @@ function App() {
           id="approach"
           className="scroll-mt-16 bg-[#eef2f8] px-6 py-24 text-neutral-950 lg:px-10 lg:py-32"
         >
-          <div className="mx-auto max-w-[1240px]">
+          <div className="mx-auto max-w-[1100px]">
             <Eyebrow num="02">My Approach</Eyebrow>
             <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
               <h2
@@ -639,7 +639,7 @@ function App() {
         {/* Skills */}
         <section
           id="skills"
-          className="mx-auto max-w-[1240px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
+          className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
           <Eyebrow num="03">Skills</Eyebrow>
           <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:items-end">
@@ -687,7 +687,7 @@ function App() {
 
         {/* About */}
         <section id="about" className="scroll-mt-16 bg-neutral-50 px-6 py-24 lg:px-10 lg:py-32">
-          <div className="mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
+          <div className="mx-auto grid max-w-[1100px] items-center gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
             <div
               data-reveal
               className="relative overflow-hidden rounded-[2rem] bg-neutral-950 p-8 text-white sm:p-10"
@@ -761,7 +761,7 @@ function App() {
         {/* Experience */}
         <section
           id="experience"
-          className="mx-auto max-w-[1240px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
+          className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
           <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
             <div>
@@ -830,7 +830,7 @@ function App() {
 
         {/* Contact */}
         <section id="contact" className="scroll-mt-16 px-4 pb-4 sm:px-6 sm:pb-6">
-          <div className="relative mx-auto max-w-[1240px] overflow-hidden rounded-[2rem] bg-blue-600 px-6 py-20 text-white sm:px-12 lg:py-28">
+          <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-blue-600 px-6 py-20 text-white sm:px-12 lg:py-28">
             <div className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-blue-400/40 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-48 -left-24 h-[28rem] w-[28rem] rounded-full bg-neutral-950/40 blur-3xl" />
             <div className="relative">
@@ -886,7 +886,7 @@ function App() {
               </ul>
             </div>
           </div>
-          <div className="mx-auto flex max-w-[960px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
+          <div className="mx-auto flex max-w-[1100px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
             <p>© 2026 Maneesh Jaiswal</p>
             <a className="hover:text-neutral-950" href="#">
               Back to top ↑
