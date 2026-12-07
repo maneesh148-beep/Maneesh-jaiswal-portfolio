@@ -886,7 +886,7 @@ function App() {
               </ul>
             </div>
           </div>
-          <div className="mx-auto flex max-w-[1240px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
+          <div className="mx-auto flex max-w-[960px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
             <p>© 2026 Maneesh Jaiswal</p>
             <a className="hover:text-neutral-950" href="#">
               Back to top ↑
