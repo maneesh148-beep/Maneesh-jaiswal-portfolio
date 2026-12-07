@@ -333,9 +333,9 @@ function App() {
 {/* Navigation wrapper keeps the original layout space */}
 
 
-<header className="sticky top-0 z-50 w-full border-b border-neutral-200 bg-white/90 backdrop-blur-xl">
+<header className="sticky top-0 z-50 w-full bg-white border-b border-neutral-200">
   
-<div className="mx-auto flex h-[88px] w-full max-w-[1440px] items-center justify-between px-6 lg:px-10">
+<div className="mx-auto flex h-[88px] w-full max-w-[1100px] items-center justify-between px-6 lg:px-10">
 
       {/* Profile */}
       <a className="group flex items-center gap-3" href="#">
