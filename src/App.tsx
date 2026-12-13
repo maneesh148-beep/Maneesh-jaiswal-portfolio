@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import portrait from "./assets/maneesh.jpg";
 import babyImg from "./assets/baby-category.png";
-import videoImg from "./assets/video-review.png";
+import videoImg from "./assets/video-review.jpg";
 import pricingImg from "./assets/pricing-tool.png";
 import catalogImg from "./assets/catalog-mobile.png";
 import target from "./assets/logos/target.svg";
@@ -434,7 +434,6 @@ function App() {
       }}
     />
   </header>
-</div>
 
 
       <main>
