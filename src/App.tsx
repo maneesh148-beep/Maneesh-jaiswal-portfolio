@@ -207,7 +207,7 @@ const experience = [
 ];
 
 const socials = [
-  { href: "https://www.linkedin.com/in/maneesh-jaiswwal-16902363/", label: "LinkedIn" },
+  { href: "https://www.linkedin.com/in/maneesh-jaiswal-16902363/", label: "LinkedIn" },
   { href: "https://www.behance.net/Designermaneesh", label: "Behance" },
   { href: "https://dribbble.com/Designermaneesh", label: "Dribbble" },
 ];
@@ -648,23 +648,29 @@ function App() {
                 outcomes.
               </p>
             </div>
-            <ol className="mt-16 grid gap-px overflow-hidden rounded-3xl border border-slate-300/60 bg-slate-300/60 sm:grid-cols-2 lg:grid-cols-3">
+            <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {approach.map((item, i) => (
                 <li
                   data-reveal
-                  className="group bg-[#f6f8fc] p-8 transition hover:bg-white"
+                  className="group relative min-h-full overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white px-7 pb-24 pt-7 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_24px_50px_-30px_rgba(37,99,235,0.35)]"
                   key={item.title}
                 >
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-sm font-semibold text-blue-600">
-                      0{i + 1}
-                    </span>
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500 opacity-0 transition group-hover:opacity-100" />
+                  <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-blue-50 font-display text-sm font-bold text-blue-700 transition duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
+                    0{i + 1}
                   </div>
-                  <h3 className="font-display mt-10 text-2xl font-semibold">{item.title}</h3>
-                  <p className="mt-3 font-medium text-neutral-800">{item.lead}</p>
-                  <p className="mt-3 text-sm leading-6 text-slate-500">{item.desc}</p>
-                  <p className="mt-6 text-xs font-medium text-blue-700">{item.tags}</p>
+                  <h3 className="font-display relative mt-7 text-2xl font-semibold tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="relative mt-3 min-h-12 font-medium leading-6 text-neutral-800">
+                    {item.lead}
+                  </p>
+                  <p className="relative mt-3 text-sm leading-6 text-slate-500">{item.desc}</p>
+                  <div className="absolute bottom-7 left-7 right-7 flex items-center gap-2 border-t border-slate-100 pt-5">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                    <p className="text-[11px] font-semibold uppercase leading-5 tracking-[0.08em] text-blue-700">
+                      {item.tags}
+                    </p>
+                  </div>
                 </li>
               ))}
             </ol>
@@ -690,27 +696,30 @@ function App() {
               on creating measurable impact for both customers and businesses.
             </p>
           </div>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid border-t border-neutral-200 md:grid-cols-2">
             {capabilities.map((cap, i) => (
               <div
                 data-reveal
-                className="rounded-3xl border border-neutral-200 p-8 transition hover:border-blue-600"
+                className="group grid gap-6 border-b border-neutral-200 py-8 md:[&:nth-child(odd)]:border-r md:[&:nth-child(odd)]:pr-8 md:[&:nth-child(even)]:pl-8"
                 key={cap.title}
               >
-                <span className="font-display flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-sm font-bold text-blue-700">
-                  0{i + 1}
-                </span>
-                <h3 className="font-display mt-8 text-xl font-semibold tracking-tight">
-                  {cap.title}
-                </h3>
-                <p className="mt-3 text-sm leading-6 text-neutral-500">{cap.desc}</p>
-                <ul className="mt-6 space-y-2 border-t border-neutral-100 pt-6">
+                <div className="flex items-start gap-5">
+                  <span className="font-display mt-1 text-sm font-bold tabular-nums text-blue-600">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-2xl font-semibold leading-tight tracking-tight transition group-hover:text-blue-600">
+                      {cap.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-neutral-500">{cap.desc}</p>
+                  </div>
+                </div>
+                <ul className="ml-10 flex flex-wrap items-start gap-2">
                   {cap.list.map((item) => (
                     <li
-                      className="flex items-center gap-3 text-sm font-medium text-neutral-800"
+                      className="whitespace-nowrap rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1.5 text-xs font-medium text-neutral-700 transition group-hover:border-blue-100 group-hover:bg-blue-50 group-hover:text-blue-700"
                       key={item}
                     >
-                      <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
                       {item}
                     </li>
                   ))}
@@ -725,38 +734,47 @@ function App() {
           <div className="mx-auto grid max-w-[1100px] items-center gap-14 lg:grid-cols-[.85fr_1.15fr] lg:gap-20">
             <div
               data-reveal
-              className="relative overflow-hidden rounded-[2rem] bg-neutral-950 p-8 text-white sm:p-10"
+              className="relative overflow-hidden rounded-[2rem] border border-neutral-200 bg-white p-6 shadow-[0_24px_60px_-38px_rgba(15,23,42,0.35)] sm:p-8"
             >
-              <div className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-blue-600/40 blur-3xl" />
-              <div className="relative">
-                <div className="flex items-center gap-4">
+              <div className="relative flex flex-col">
+                <div className="flex items-center justify-between border-b border-neutral-100 pb-5">
+                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">
+                    Profile
+                  </span>
+                  <span className="flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
+                    Available for impact
+                  </span>
+                </div>
+                <div className="mt-6 flex items-center gap-4">
                   <img
                     alt="Maneesh Jaiswal"
-                    className="h-16 w-16 rounded-2xl object-cover object-top"
+                    className="h-20 w-20 rounded-[1.25rem] object-cover object-top ring-1 ring-neutral-200"
                     src={portrait}
                   />
                   <div>
-                    <p className="font-display text-xl font-semibold">Maneesh Jaiswal</p>
-                    <p className="flex items-center gap-2 text-sm text-white/60">
-                      <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-                      Shaping Guest UX at Target Corp.
+                    <p className="font-display text-2xl font-semibold">Maneesh Jaiswal</p>
+                    <p className="mt-1 text-sm text-neutral-500">
+                      Lead UX Designer · Target Corp.
                     </p>
                   </div>
                 </div>
-                <blockquote className="font-display mt-10 text-2xl font-medium leading-snug tracking-tight sm:text-[1.7rem]">
+                <blockquote className="font-display mt-8 text-2xl font-medium leading-snug tracking-tight sm:text-[1.7rem]">
                   “Understand deeply, align early, validate quickly, and{" "}
-                  <span className="text-blue-400">measure impact</span>.”
+                  <span className="text-blue-600">measure impact</span>.”
                 </blockquote>
-                <dl className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-white/10">
+                <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-neutral-100 pt-6">
                   {[
                     ["Based in", "Bengaluru, India"],
                     ["Experience", "13+ years"],
                     ["Domains", "E-commerce, Fintech, Logistics"],
                     ["Built", "Crystal Design System"],
                   ].map(([term, value]) => (
-                    <div className="bg-neutral-950 p-5" key={term}>
-                      <dt className="text-xs uppercase tracking-[0.14em] text-white/45">{term}</dt>
-                      <dd className="mt-2 text-sm font-medium">{value}</dd>
+                    <div key={term}>
+                      <dt className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-400">
+                        {term}
+                      </dt>
+                      <dd className="mt-1.5 text-sm font-semibold text-neutral-800">{value}</dd>
                     </div>
                   ))}
                 </dl>
@@ -865,60 +883,70 @@ function App() {
 
         {/* Contact */}
         <section id="contact" className="scroll-mt-16 px-4 pb-4 sm:px-6 sm:pb-6">
-          <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-blue-600 px-6 py-20 text-white sm:px-12 lg:py-28">
-            <div className="pointer-events-none absolute -right-40 -top-40 h-[28rem] w-[28rem] rounded-full bg-blue-400/40 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-48 -left-24 h-[28rem] w-[28rem] rounded-full bg-neutral-950/40 blur-3xl" />
-            <div className="relative">
-              <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-100">
-                Contact
-              </p>
-              <h2
-                data-reveal
-                className="font-display max-w-4xl text-5xl font-semibold leading-[1] tracking-[-0.045em] sm:text-7xl"
-              >
-                Let's build something people love.
-              </h2>
-              <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-                <a
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-white px-7 py-4 text-sm font-semibold text-blue-700 transition hover:bg-neutral-950 hover:text-white"
-                  href={`mailto:${EMAIL}`}
+          <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-neutral-950 text-white lg:px-12">
+            <div className="grid lg:grid-cols-[1.35fr_.65fr]">
+              <div className="border-b border-white/10 px-6 py-12 sm:px-10 lg:border-b-0 lg:border-r lg:px-0 lg:py-16 lg:pr-12">
+                <div className="mb-10 flex items-center justify-between">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+                    Contact
+                  </p>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
+                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                    Open to the right conversation
+                  </span>
+                </div>
+                <h2
+                  className="font-display max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl"
                 >
-                  {EMAIL}
-                  <Arrow />
-                </a>
-                <a
-                  className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-4 text-sm font-semibold transition hover:bg-white/10"
-                  href="tel:+917022833083"
-                >
-                  +91 70228 33083
-                </a>
-                <a
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/40 px-7 py-4 text-sm font-semibold transition hover:bg-white/10"
-                  download
-                  href={RESUME}
-                >
-                  Download Resume
-                  <Arrow down />
-                </a>
+                  Let's create work that moves{" "}
+                  <span className="text-blue-400">people and business</span>.
+                </h2>
               </div>
-              <ul
-                aria-label="Social links"
-                className="mt-16 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-8 text-sm font-semibold"
-              >
-                {socials.map((s) => (
-                  <li key={s.label}>
-                    <a
-                      className="inline-flex items-center gap-1.5 text-white/80 transition hover:text-white"
-                      href={s.href}
-                      rel="noopener"
-                      target="_blank"
-                    >
-                      {s.label}
-                      <Arrow />
-                    </a>
-                  </li>
-                ))}
-              </ul>
+
+              <div className="grid content-between px-6 py-10 sm:px-10 lg:px-0 lg:py-16 lg:pl-12">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">
+                    Start a conversation
+                  </p>
+                  <a
+                    className="group mt-5 flex items-center justify-between border-b border-white/15 py-4 text-lg font-semibold transition hover:border-blue-400 hover:text-blue-400"
+                    href={`mailto:${EMAIL}`}
+                  >
+                    Email me
+                    <Arrow className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </a>
+                  <a
+                    className="group flex items-center justify-between border-b border-white/15 py-4 text-sm text-white/75 transition hover:border-blue-400 hover:text-white"
+                    href="tel:+917022833083"
+                  >
+                    +91 70228 33083
+                    <Arrow className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                  </a>
+                  <a
+                    className="group flex items-center justify-between border-b border-white/15 py-4 text-sm text-white/75 transition hover:border-blue-400 hover:text-white"
+                    download
+                    href={RESUME}
+                  >
+                    Download resume
+                    <Arrow down className="transition group-hover:translate-y-1" />
+                  </a>
+                </div>
+                <ul aria-label="Social links" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                  {socials.map((s) => (
+                    <li key={s.label}>
+                      <a
+                        className="group inline-flex items-center gap-1.5 text-white/55 transition hover:text-white"
+                        href={s.href}
+                        rel="noopener"
+                        target="_blank"
+                      >
+                        {s.label}
+                        <Arrow className="h-3.5 w-3.5 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
           <div className="mx-auto flex max-w-[1100px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
