@@ -333,19 +333,18 @@ function App() {
 {/* Navigation wrapper keeps the original layout space */}
 
 
-<header className="sticky top-0 z-50 w-full bg-white border-b border-neutral-200">
+<header className="sticky top-0 z-50 w-full border-b border-neutral-200/90 bg-white/95 backdrop-blur-xl">
   
-<div className="mx-auto flex h-[88px] w-full max-w-[1100px] items-center justify-between px-6 lg:px-10">
+<div className="mx-auto flex h-[76px] w-full max-w-[1100px] items-center justify-between px-6 lg:px-10">
 
       {/* Profile */}
       <a className="group flex items-center gap-3" href="#">
         <span className="relative">
           <img
             alt="Maneesh Jaiswal"
-            className="h-10 w-10 rounded-full object-cover object-top ring-2 ring-white transition group-hover:ring-blue-600"
+            className="h-11 w-11 rounded-xl object-cover object-top ring-1 ring-neutral-200 transition group-hover:ring-blue-600"
             src={portrait}
           />
-          <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-blue-600" />
         </span>
 
         <span className="leading-tight">
@@ -359,13 +358,13 @@ function App() {
       </a>
 
       {/* Desktop Navigation */}
-      <nav className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white/70 p-1 text-sm font-medium lg:flex">
+      <nav className="hidden items-center gap-7 text-sm font-medium lg:flex">
         {navLinks.map((link) => (
           <a
-            className={`rounded-full px-4 py-2 transition ${
+            className={`relative py-3 transition after:absolute after:bottom-0 after:left-0 after:h-0.5 after:rounded-full after:bg-blue-600 after:transition-all ${
               active === link.href
-                ? "bg-neutral-950 text-white"
-                : "text-neutral-500 hover:text-neutral-950"
+                ? "text-neutral-950 after:w-full"
+                : "text-neutral-500 after:w-0 hover:text-neutral-950 hover:after:w-full"
             }`}
             href={link.href}
             key={link.href}
@@ -377,7 +376,7 @@ function App() {
 
       {/* Contact */}
       <a
-        className="group hidden items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 lg:inline-flex"
+        className="group hidden items-center gap-2 border-b border-neutral-950 pb-1 text-sm font-semibold text-neutral-950 transition hover:border-blue-600 hover:text-blue-600 lg:inline-flex"
         href="#contact"
       >
         Let's talk
@@ -388,7 +387,7 @@ function App() {
       <button
         aria-expanded={menuOpen}
         aria-label="Toggle navigation"
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-neutral-200 lg:hidden"
+        className="flex h-10 w-10 items-center justify-center rounded-lg border border-neutral-200 transition hover:border-neutral-950 lg:hidden"
         onClick={() => setMenuOpen(!menuOpen)}
       >
         <svg
@@ -450,9 +449,14 @@ function App() {
                 </span>
                 Hey, I'm Maneesh · Leading design at Target Corp.
               </p>
-              <h1 className="font-display text-[2.75rem] font-semibold leading-[1.02] tracking-[-0.045em] sm:text-6xl xl:text-[4.9rem]">
-                Turning complex business challenges into{" "}
-                <span className="accent-underline text-blue-600">products people love</span>
+              <h1 className="font-display max-w-[620px] text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-5xl xl:text-[4.25rem]">
+                <span className="block">Product designer</span>
+                <span className="mt-2 block">
+                  who sets <span className="text-blue-600">strategy</span>,
+                </span>
+                <span className="mt-1 block text-neutral-500">
+                  not just <span className="text-neutral-950">screens.</span>
+                </span>
               </h1>
               <p className="mt-8 max-w-xl text-lg leading-8 text-neutral-600">
                 I combine product strategy, user empathy, systems thinking, and design leadership to
