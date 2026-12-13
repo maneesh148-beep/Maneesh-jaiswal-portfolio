@@ -933,43 +933,44 @@ function App() {
 
         {/* Contact */}
         <section id="contact" className="scroll-mt-16 px-4 pb-4 sm:px-6 sm:pb-6">
-          <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-neutral-950 text-white lg:px-12">
-            <div className="grid lg:grid-cols-[1.35fr_.65fr]">
-              <div className="flex items-center border-b border-white/10 px-6 py-10 sm:px-10 lg:border-b-0 lg:border-r lg:px-0 lg:py-12 lg:pr-12">
-                <h2
-                  className="font-display max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl"
-                >
+          <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-neutral-950 px-6 py-12 text-white sm:px-10 lg:px-14 lg:py-14">
+            <div className="absolute right-0 top-0 h-full w-px bg-gradient-to-b from-transparent via-blue-500/40 to-transparent" />
+            <div className="relative grid items-end gap-12 lg:grid-cols-[1fr_360px]">
+              <div className="lg:border-r lg:border-white/10 lg:pr-12">
+                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
+                  Have a project in mind?
+                </p>
+                <h2 className="font-display max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl">
                   Let's create work that moves{" "}
-                  <span className="text-blue-400">people and business</span>.
+                  <span className="text-blue-400">people and business.</span>
                 </h2>
               </div>
-
-              <div className="grid content-center px-6 py-8 sm:px-10 lg:px-0 lg:py-12 lg:pl-12">
+              <div className="min-w-[220px] lg:pb-1">
+                <a
+                  className="group flex items-center justify-between border-b border-white/15 py-4 text-base text-white/65 transition hover:border-white/30 hover:text-white"
+                  href={`mailto:${EMAIL}`}
+                >
+                  Email me
+                  <Arrow className="h-4 w-4 transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                </a>
                 <div>
                   <a
-                    className="group mt-5 flex items-center justify-between border-b border-white/15 py-4 text-lg font-semibold transition hover:border-blue-400 hover:text-blue-400"
-                    href={`mailto:${EMAIL}`}
-                  >
-                    Email me
-                    <Arrow className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
-                  </a>
-                  <a
-                    className="group flex items-center justify-between border-b border-white/15 py-4 text-sm text-white/75 transition hover:border-blue-400 hover:text-white"
+                    className="group flex items-center justify-between border-b border-white/15 py-4 text-base text-white/65 transition hover:border-white/30 hover:text-white"
                     href="tel:+917022833083"
                   >
                     +91 70228 33083
-                    <Arrow className="transition group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <Arrow className="h-4 w-4" />
                   </a>
                   <a
-                    className="group flex items-center justify-between border-b border-white/15 py-4 text-sm text-white/75 transition hover:border-blue-400 hover:text-white"
+                    className="group flex items-center justify-between py-4 text-base text-white/65 transition hover:text-white"
                     download
                     href={RESUME}
                   >
                     Download resume
-                    <Arrow down className="transition group-hover:translate-y-1" />
+                    <Arrow down className="h-4 w-4 transition group-hover:translate-y-0.5" />
                   </a>
                 </div>
-                <ul aria-label="Social links" className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                <ul aria-label="Social links" className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
                   {socials.map((s) => (
                     <li key={s.label}>
                       <a
