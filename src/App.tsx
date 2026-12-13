@@ -505,11 +505,13 @@ function App() {
                   <p className="text-sm text-white/75">Lead UX Designer · Bengaluru, India</p>
                 </div>
               </div>
-              <div className="float-a absolute -left-6 top-10 flex items-center gap-3 rounded-2xl border border-neutral-200 bg-white px-4 py-3 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.25)] sm:-left-12">
-                <img alt="" className="h-5 w-auto brightness-0" src={target} />
-                <div className="text-xs leading-tight">
-                  <p className="font-semibold">Currently at Target</p>
-                  <p className="text-neutral-500">Guest UX</p>
+              <div className="absolute -left-7 top-0 z-20 sm:-left-9 sm:top-1">
+                <div className="float-a flex items-center gap-3 whitespace-nowrap rounded-2xl border border-neutral-200 bg-white px-4 py-3 shadow-[0_18px_40px_-14px_rgba(0,0,0,0.25)]">
+                  <img alt="" className="h-5 w-auto brightness-0" src={target} />
+                  <div className="text-xs leading-tight">
+                    <p className="font-semibold">Currently at Target</p>
+                    <p className="text-neutral-500">Guest UX</p>
+                  </div>
                 </div>
               </div>
               <div className="float-b absolute -right-4 bottom-28 rounded-2xl bg-neutral-950 px-5 py-4 text-white shadow-[0_18px_40px_-14px_rgba(0,0,0,0.4)] sm:-right-10">
@@ -547,14 +549,14 @@ function App() {
           className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
           <Eyebrow num="01">Recent Project Case Studies</Eyebrow>
-          <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="mb-14 flex w-full flex-col gap-6">
             <h2
               data-reveal
-              className="font-display max-w-2xl text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
+              className="font-display w-full text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
             >
               Most impactful projects I worked on recently
             </h2>
-            <p className="max-w-sm text-neutral-500">
+            <p className="w-full text-neutral-500">
               Designing products that balance user needs, business goals, and technical realities.
             </p>
           </div>
@@ -633,14 +635,14 @@ function App() {
         >
           <div className="mx-auto max-w-[1100px]">
             <Eyebrow num="02">My Approach</Eyebrow>
-            <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div className="flex w-full flex-col gap-6">
               <h2
                 data-reveal
-                className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
+                className="font-display w-full text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
               >
                 Understand deeply, align early, validate quickly, measure impact.
               </h2>
-              <p className="leading-7 text-slate-600">
+              <p className="w-full leading-7 text-slate-600">
                 Every challenge is different, but my approach stays consistent. I work across
                 design, product, engineering, and research to turn ambiguity into meaningful
                 outcomes.
@@ -675,14 +677,14 @@ function App() {
           className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
         >
           <Eyebrow num="03">Skills</Eyebrow>
-          <div className="mb-14 grid gap-8 lg:grid-cols-2 lg:items-end">
+          <div className="mb-14 flex w-full flex-col gap-6">
             <h2
               data-reveal
-              className="font-display text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
+              className="font-display w-full text-4xl font-semibold tracking-[-0.035em] sm:text-5xl"
             >
               What I bring to product teams
             </h2>
-            <p className="leading-7 text-neutral-500">
+            <p className="w-full leading-7 text-neutral-500">
               I help teams turn complex problems into scalable products by combining strategy, user
               empathy, systems thinking, leadership, and modern design practices. My focus is always
               on creating measurable impact for both customers and businesses.
