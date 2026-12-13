@@ -452,16 +452,13 @@ function App() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
             >
               <motion.p
-                className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm"
+                className="mb-5 flex items-center gap-3 text-sm font-semibold tracking-[-0.01em] text-neutral-500"
                 initial={reduceMotion ? false : { opacity: 0, y: 8 }}
                 animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 transition={{ delay: 0.08, duration: 0.5 }}
               >
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
-                </span>
-                Hey, I'm Maneesh · Leading design at Target Corp.
+                <span className="h-px w-8 bg-blue-600" />
+                Hey, I'm Maneesh
               </motion.p>
               <motion.h1
                 className="font-display max-w-[620px] text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-5xl xl:text-[4.25rem]"
@@ -514,28 +511,9 @@ function App() {
                     animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                     transition={{ delay: 0.52 + i * 0.08, duration: 0.45 }}
                   >
-                    <div className="flex items-end gap-2">
-                      <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                        {stat.value}
-                      </p>
-                      <div className="mb-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
-                        {i === 0 && (
-                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-                            <path d="M12 7v5l3 2M8 3h8M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
-                          </svg>
-                        )}
-                        {i === 1 && (
-                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-                            <path d="M4 17V9m5 8V5m5 12v-6m5 6V3" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
-                          </svg>
-                        )}
-                        {i === 2 && (
-                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
-                            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
-                          </svg>
-                        )}
-                      </div>
-                    </div>
+                    <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                      {stat.value}
+                    </p>
                     <p className="mt-2 text-sm text-neutral-500">{stat.label}</p>
                   </motion.li>
                 ))}
