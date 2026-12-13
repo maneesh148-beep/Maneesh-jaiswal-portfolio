@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import portrait from "./assets/maneesh.jpg";
 import babyImg from "./assets/baby-category.png";
 import videoImg from "./assets/video-review.jpg";
@@ -275,6 +276,13 @@ function App() {
   const [active, setActive] = useState("");
   const [progress, setProgress] = useState(0);
   const [scrolled, setScrolled] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const reduceMotion = useReducedMotion();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 30,
+    restDelta: 0.001,
+  });
 
   // Scroll progress + header state
   useEffect(() => {
@@ -424,13 +432,10 @@ function App() {
     )}
 
     {/* Scroll Progress */}
-    <div
+    <motion.div
       aria-hidden="true"
       className="absolute bottom-0 left-0 h-0.5 origin-left rounded-full bg-blue-600"
-      style={{
-        width: "100%",
-        transform: `scaleX(${progress})`,
-      }}
+      style={{ width: "100%", scaleX: smoothProgress }}
     />
   </header>
 
@@ -441,15 +446,29 @@ function App() {
           <div className="hero-grid pointer-events-none absolute inset-0" />
           <div className="pointer-events-none absolute -right-32 top-10 h-[34rem] w-[34rem] rounded-full bg-blue-100/70 blur-3xl" />
           <div className="relative mx-auto grid max-w-[1100px] items-center gap-16 px-6 pb-20 pt-14 lg:grid-cols-[1.25fr_.75fr] lg:px-10 lg:pb-28 lg:pt-20">
-            <div className="intro">
-              <p className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm">
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+              animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <motion.p
+                className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-600 shadow-sm"
+                initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{ delay: 0.08, duration: 0.5 }}
+              >
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
                 </span>
                 Hey, I'm Maneesh · Leading design at Target Corp.
-              </p>
-              <h1 className="font-display max-w-[620px] text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-5xl xl:text-[4.25rem]">
+              </motion.p>
+              <motion.h1
+                className="font-display max-w-[620px] text-[2.75rem] font-semibold leading-[1.06] tracking-[-0.045em] sm:text-5xl xl:text-[4.25rem]"
+                initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{ delay: 0.16, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+              >
                 <span className="block">Product designer</span>
                 <span className="mt-2 block">
                   who sets <span className="text-blue-600">strategy</span>,
@@ -457,7 +476,7 @@ function App() {
                 <span className="mt-1 block text-neutral-500">
                   not just <span className="text-neutral-950">screens.</span>
                 </span>
-              </h1>
+              </motion.h1>
               <p className="mt-8 max-w-xl text-lg leading-8 text-neutral-600">
                 I combine product strategy, user empathy, systems thinking, and design leadership to
                 build scalable experiences that drive customer and business outcomes. Currently
@@ -480,22 +499,55 @@ function App() {
                   <Arrow down />
                 </a>
               </div>
-              <ul
-                className="mt-14 grid max-w-xl grid-cols-3 gap-6 border-t border-neutral-200 pt-8"
+              <motion.ul
+                className="mt-14 grid max-w-xl grid-cols-3 divide-x divide-neutral-200 border-y border-neutral-200"
                 aria-label="Highlights"
+                initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+                animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                transition={{ delay: 0.46, duration: 0.55 }}
               >
-                {stats.map((stat) => (
-                  <li key={stat.label}>
-                    <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-                      {stat.value}
-                    </p>
+                {stats.map((stat, i) => (
+                  <motion.li
+                    key={stat.label}
+                    className="px-5 py-5 first:pl-0 last:pr-0"
+                    initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+                    animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                    transition={{ delay: 0.52 + i * 0.08, duration: 0.45 }}
+                  >
+                    <div className="flex items-end gap-2">
+                      <p className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+                        {stat.value}
+                      </p>
+                      <div className="mb-1.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600">
+                        {i === 0 && (
+                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+                            <path d="M12 7v5l3 2M8 3h8M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+                          </svg>
+                        )}
+                        {i === 1 && (
+                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+                            <path d="M4 17V9m5 8V5m5 12v-6m5 6V3" stroke="currentColor" strokeLinecap="round" strokeWidth="1.7" />
+                          </svg>
+                        )}
+                        {i === 2 && (
+                          <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
+                            <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Zm0 2H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" />
+                          </svg>
+                        )}
+                      </div>
+                    </div>
                     <p className="mt-2 text-sm text-neutral-500">{stat.label}</p>
-                  </li>
+                  </motion.li>
                 ))}
-              </ul>
-            </div>
+              </motion.ul>
+            </motion.div>
 
-            <div className="intro intro-late relative mx-auto w-full max-w-[420px]">
+            <motion.div
+              className="relative mx-auto w-full max-w-[420px]"
+              initial={reduceMotion ? false : { opacity: 0, x: 24, rotate: 1 }}
+              animate={reduceMotion ? undefined : { opacity: 1, x: 0, rotate: 0 }}
+              transition={{ delay: 0.28, duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+            >
               <div className="absolute -inset-3 rotate-3 rounded-[2.25rem] bg-neutral-950" />
               <div className="absolute -inset-3 -rotate-2 rounded-[2.25rem] bg-blue-600" />
               <div className="relative overflow-hidden rounded-[2rem] bg-neutral-100">
@@ -524,7 +576,7 @@ function App() {
                 </p>
                 <p className="mt-1 text-xs text-white/70">years designing</p>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
@@ -572,19 +624,34 @@ function App() {
                 ? { href: project.href, target: "_blank", rel: "noopener" }
                 : {};
               return (
-                <li className="py-14 first:pt-0 last:pb-0 lg:py-20" data-reveal key={project.title}>
+                <motion.li
+                  className="py-14 first:pt-0 last:pb-0 lg:py-20"
+                  initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+                  key={project.title}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true, amount: 0.18 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
+                >
                   <Item
                     {...linkProps}
                     className="group grid items-center gap-8 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-16"
                   >
                     {/* All project thumbnails use the same 16:9 aspect ratio */}
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[1.25rem] bg-neutral-100 ring-1 ring-neutral-200 transition duration-500 group-hover:-translate-y-1 group-hover:shadow-[0_24px_60px_-32px_rgba(15,23,42,0.35)]">
                       <img
                         alt={project.alt}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
                         loading="lazy"
                         src={project.img}
                       />
+                      {project.href && (
+                        <div className="absolute inset-0 flex items-center justify-center bg-neutral-950/0 opacity-0 transition duration-500 group-hover:bg-neutral-950/20 group-hover:opacity-100">
+                          <span className="translate-y-3 rounded-full bg-white px-5 py-3 text-sm font-semibold text-neutral-950 shadow-xl transition duration-500 group-hover:translate-y-0">
+                            Explore case study
+                            <span aria-hidden="true" className="ml-2">↗</span>
+                          </span>
+                        </div>
+                      )}
                       {(project.flag || project.comingSoon) && (
                         <span
                           className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-semibold shadow-sm ${project.comingSoon ? "bg-neutral-950 text-white" : "bg-white text-blue-700"}`}
@@ -596,11 +663,13 @@ function App() {
 
                     {/* Supporting text */}
                     <div className="flex flex-col">
-                      <span className="font-display text-sm font-semibold text-blue-600">
-                        {String(i + 1).padStart(2, "0")}
-                        <span className="text-neutral-300">
-                          {" "}
-                          / {String(projects.length + 1).padStart(2, "0")}
+                      <span className="flex items-center gap-3 font-display text-sm font-semibold text-blue-600">
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full border border-blue-200 bg-blue-50">
+                          {String(i + 1).padStart(2, "0")}
+                        </span>
+                        <span className="h-px w-10 bg-neutral-300" />
+                        <span className="text-xs font-medium uppercase tracking-[0.16em] text-neutral-400">
+                          Case study
                         </span>
                       </span>
                       <h3 className="font-display mt-5 text-3xl font-semibold leading-tight tracking-tight transition group-hover:text-blue-600 sm:text-[2.1rem]">
@@ -626,7 +695,7 @@ function App() {
                       </div>
                     </div>
                   </Item>
-                </li>
+                </motion.li>
               );
             })}
           </ol>
@@ -654,10 +723,14 @@ function App() {
             </div>
             <ol className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {approach.map((item, i) => (
-                <li
+                <motion.li
                   data-reveal
-                  className="group relative min-h-full overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white px-7 pb-24 pt-7 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-1 hover:border-blue-200 hover:shadow-[0_24px_50px_-30px_rgba(37,99,235,0.35)]"
+                  className="group relative min-h-full overflow-hidden rounded-[1.75rem] border border-slate-200/80 bg-white px-7 pb-24 pt-7 shadow-[0_16px_40px_-28px_rgba(15,23,42,0.35)] transition duration-300 hover:-translate-y-2 hover:border-blue-300 hover:shadow-[0_28px_55px_-30px_rgba(37,99,235,0.28)]"
+                  initial={reduceMotion ? false : { opacity: 0, y: 20 }}
                   key={item.title}
+                  transition={{ delay: i * 0.055, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
                 >
                   <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-blue-100 bg-blue-50 font-display text-sm font-bold text-blue-700 transition duration-300 group-hover:border-blue-600 group-hover:bg-blue-600 group-hover:text-white">
                     0{i + 1}
@@ -675,7 +748,7 @@ function App() {
                       {item.tags}
                     </p>
                   </div>
-                </li>
+                </motion.li>
               ))}
             </ol>
           </div>
@@ -959,9 +1032,33 @@ function App() {
 
       <a
         aria-label="Back to top"
-        className={`fixed bottom-6 right-6 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-neutral-950 text-white shadow-lg transition hover:bg-blue-600 ${progress > 0.15 ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
+        className={`fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-neutral-950 text-white shadow-lg transition hover:bg-blue-600 ${progress > 0.15 ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}
         href="#"
       >
+        <motion.svg
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full -rotate-90"
+          fill="none"
+          viewBox="0 0 56 56"
+        >
+          <motion.circle
+            cx="28"
+            cy="28"
+            r="26"
+            stroke="rgba(255,255,255,0.18)"
+            strokeWidth="1"
+          />
+          <motion.circle
+            cx="28"
+            cy="28"
+            r="26"
+            pathLength="1"
+            stroke="rgb(96 165 250)"
+            strokeLinecap="round"
+            strokeWidth="2"
+            style={{ pathLength: smoothProgress }}
+          />
+        </motion.svg>
         <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 24 24" width="18">
           <path
             d="M12 19V5M6 11l6-6 6 6"
