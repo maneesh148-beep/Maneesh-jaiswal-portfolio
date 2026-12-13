@@ -860,7 +860,7 @@ function App() {
         {/* Experience */}
         <section
           id="experience"
-          className="mx-auto max-w-[1100px] scroll-mt-20 px-6 py-24 lg:px-10 lg:py-32"
+          className="mx-auto max-w-[1100px] scroll-mt-20 px-6 pb-16 pt-24 lg:px-10 lg:pb-16 lg:pt-32"
         >
           <div className="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
             <div>
@@ -935,16 +935,7 @@ function App() {
         <section id="contact" className="scroll-mt-16 px-4 pb-4 sm:px-6 sm:pb-6">
           <div className="relative mx-auto max-w-[1100px] overflow-hidden rounded-[2rem] bg-neutral-950 text-white lg:px-12">
             <div className="grid lg:grid-cols-[1.35fr_.65fr]">
-              <div className="border-b border-white/10 px-6 py-12 sm:px-10 lg:border-b-0 lg:border-r lg:px-0 lg:py-16 lg:pr-12">
-                <div className="mb-10 flex items-center justify-between">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-400">
-                    Contact
-                  </p>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-white/70">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
-                    Open to the right conversation
-                  </span>
-                </div>
+              <div className="flex items-center border-b border-white/10 px-6 py-10 sm:px-10 lg:border-b-0 lg:border-r lg:px-0 lg:py-12 lg:pr-12">
                 <h2
                   className="font-display max-w-3xl text-5xl font-semibold leading-[0.98] tracking-[-0.045em] sm:text-6xl"
                 >
@@ -953,11 +944,8 @@ function App() {
                 </h2>
               </div>
 
-              <div className="grid content-between px-6 py-10 sm:px-10 lg:px-0 lg:py-16 lg:pl-12">
+              <div className="grid content-center px-6 py-8 sm:px-10 lg:px-0 lg:py-12 lg:pl-12">
                 <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/40">
-                    Start a conversation
-                  </p>
                   <a
                     className="group mt-5 flex items-center justify-between border-b border-white/15 py-4 text-lg font-semibold transition hover:border-blue-400 hover:text-blue-400"
                     href={`mailto:${EMAIL}`}
@@ -998,12 +986,6 @@ function App() {
                 </ul>
               </div>
             </div>
-          </div>
-          <div className="mx-auto flex max-w-[1100px] items-center justify-between px-2 py-6 text-xs text-neutral-500">
-            <p>© 2026 Maneesh Jaiswal</p>
-            <a className="hover:text-neutral-950" href="#">
-              Back to top ↑
-            </a>
           </div>
         </section>
       </main>
