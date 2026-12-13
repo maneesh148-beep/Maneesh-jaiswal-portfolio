@@ -737,16 +737,7 @@ function App() {
               className="relative overflow-hidden rounded-[2rem] border border-neutral-200 bg-white p-6 shadow-[0_24px_60px_-38px_rgba(15,23,42,0.35)] sm:p-8"
             >
               <div className="relative flex flex-col">
-                <div className="flex items-center justify-between border-b border-neutral-100 pb-5">
-                  <span className="text-xs font-semibold uppercase tracking-[0.16em] text-neutral-400">
-                    Profile
-                  </span>
-                  <span className="flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700">
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-600" />
-                    Available for impact
-                  </span>
-                </div>
-                <div className="mt-6 flex items-center gap-4">
+                <div className="flex items-center gap-4">
                   <img
                     alt="Maneesh Jaiswal"
                     className="h-20 w-20 rounded-[1.25rem] object-cover object-top ring-1 ring-neutral-200"
@@ -831,11 +822,15 @@ function App() {
               {experience.map((job, i) => {
                 const open = openRole === i;
                 return (
-                  <li data-reveal className="border-b border-neutral-200" key={job.company}>
+                  <li
+                    data-reveal
+                    className="border-b border-neutral-200"
+                    key={job.company}
+                  >
                     <button
                       aria-expanded={open}
                       className="flex w-full items-center gap-6 py-7 text-left"
-                      onClick={() => setOpenRole(open ? -1 : i)}
+                      onClick={() => setOpenRole((current) => (current === i ? -1 : i))}
                     >
                       <span
                         className={`w-24 shrink-0 text-sm tabular-nums ${open ? "text-blue-600" : "text-neutral-400"}`}
@@ -849,7 +844,7 @@ function App() {
                         <span className="mt-1 block text-sm text-neutral-500">{job.role}</span>
                       </span>
                       <span
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${open ? "rotate-45 border-blue-600 bg-blue-600 text-white" : "border-neutral-300"}`}
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition ${open ? "border-blue-600 bg-blue-600 text-white" : "border-neutral-300"}`}
                       >
                         <svg
                           aria-hidden="true"
@@ -859,7 +854,7 @@ function App() {
                           width="16"
                         >
                           <path
-                            d="M12 5v14M5 12h14"
+                            d={open ? "M5 12h14" : "M12 5v14M5 12h14"}
                             stroke="currentColor"
                             strokeLinecap="round"
                             strokeWidth="2"
