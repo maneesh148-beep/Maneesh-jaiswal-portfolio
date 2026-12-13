@@ -571,8 +571,8 @@ function App() {
                     {...linkProps}
                     className="group grid items-center gap-8 lg:grid-cols-[minmax(0,640px)_minmax(0,1fr)] lg:gap-16"
                   >
-                    {/* Thumbnail: fixed 16:10 frame, max 640px wide */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200">
+                    {/* All project thumbnails use the same 16:9 aspect ratio */}
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-neutral-100 ring-1 ring-neutral-200">
                       <img
                         alt={project.alt}
                         className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
