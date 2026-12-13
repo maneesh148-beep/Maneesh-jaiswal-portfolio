@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import portrait from "./assets/maneesh.jpg";
-import babyImg from "./assets/elevate-baby-category.png";
+import babyImg from "./assets/baby-category.png";
 import videoImg from "./assets/video-review.png";
 import pricingImg from "./assets/pricing-tool.png";
 import catalogImg from "./assets/catalog-mobile.png";
